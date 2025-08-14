@@ -4,7 +4,7 @@ export function useLocalStorage(key, initialValue = null) {
     const [storedValue, setStoredValue] = useState(() => {
         try {
             const item = window.localStorage.getItem(key);
-            return item ? JSON.parse(item) : initialValue;
+            return item ? item : initialValue;
         } catch (error) {
             console.error(`Error reading localStorage key "${key}":`, error);
             return initialValue;
@@ -12,7 +12,7 @@ export function useLocalStorage(key, initialValue = null) {
     });
     useEffect(() => {
         try {
-            window.localStorage.setItem(key, JSON.stringify(storedValue));
+            window.localStorage.setItem(key, storedValue);
         } catch (error) {
             console.error(`Error setting localStorage key "${key}":`, error);
         }
